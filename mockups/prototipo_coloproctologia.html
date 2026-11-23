@@ -1,0 +1,1465 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coloproctologia · Encaminhamento Digital</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --surface: #ffffff;
+      --subtle: #f9fafb;
+      --border: #eaecf0;
+      --border-input: #d0d5dd;
+      --text: #101828;
+      --text-2: #475467;
+      --text-3: #667085;
+      --action: #0f4c81;
+      --action-hover: #0b3a63;
+      --action-soft: #f0f6fc;
+      --warn-bg: #fff9f2;
+      --warn-border: #fed7aa;
+      --warn-text: #9a3412;
+      --ok-bg: #f3faf5;
+      --ok-border: #bbf7d0;
+      --ok-text: #166534;
+      --err: #b91c1c;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --font: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 0.9375rem/1.55 var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top bar */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      font-size: 0.8rem;
+      color: var(--text-3);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .role-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .role-tab {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text-2);
+      font: 500 0.8125rem/1.2 var(--font);
+      padding: 0.42rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .role-tab:hover { color: var(--text); }
+
+    .role-tab[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--action);
+      box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+      font-weight: 600;
+    }
+
+    /* Container */
+    main {
+      max-width: 60rem;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 3.5rem;
+    }
+
+    /* Minimal inline stepper */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin: 0 0 1.5rem;
+      padding: 0 0.25rem;
+      list-style: none;
+      overflow-x: auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      color: var(--text-3);
+      white-space: nowrap;
+    }
+
+    .step-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--border-input);
+      flex-shrink: 0;
+    }
+
+    .step-sep {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      min-width: 1rem;
+    }
+
+    .step.done { color: var(--text-2); }
+    .step.done .step-dot { background: var(--action); }
+
+    .step.current { color: var(--action); font-weight: 600; }
+    .step.current .step-dot {
+      background: var(--action);
+      box-shadow: 0 0 0 3px var(--action-soft);
+    }
+
+    .step.returned { color: var(--warn-text); font-weight: 600; }
+    .step.returned .step-dot { background: #c2410c; }
+
+    /* Main card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+    }
+
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .card-head h2 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+
+    .card-meta {
+      font-size: 0.82rem;
+      color: var(--text-3);
+      margin: 0.2rem 0 0;
+    }
+
+    /* Status pill */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 500;
+      padding: 0.24rem 0.65rem;
+      border-radius: 999px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      color: var(--text-2);
+      white-space: nowrap;
+    }
+
+    .pill.active { background: var(--action-soft); border-color: #cfe3f6; color: var(--action); }
+    .pill.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .pill.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+    /* Callouts */
+    .callout {
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-bottom: 1.5rem;
+      font-size: 0.875rem;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+    }
+
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .callout.ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+
+    .callout strong { display: block; margin-bottom: 0.2rem; }
+    .callout p { margin: 0.25rem 0 0; }
+
+    /* Form layout */
+    .block { margin-bottom: 1.75rem; }
+    .block:last-of-type { margin-bottom: 0; }
+
+    .block-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-3);
+      margin: 0 0 0.9rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.1rem 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .field-error {
+      font-size: 0.78rem;
+      color: var(--err);
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      font: 0.9rem/1.5 var(--font);
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      padding: 0.58rem 0.78rem;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[readonly] {
+      background: var(--subtle);
+      color: var(--text-3);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 4.5rem;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--action);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    .has-error input,
+    .has-error select,
+    .has-error textarea {
+      border-color: var(--err);
+    }
+
+    .checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.25rem;
+    }
+
+    .check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+
+    .check input { accent-color: var(--action); width: 0.95rem; height: 0.95rem; cursor: pointer; }
+
+    /* Buttons */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.65rem;
+      margin-top: 1.75rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .actions.spread { justify-content: space-between; }
+
+    button {
+      font: 500 0.875rem/1.2 var(--font);
+      border-radius: var(--radius-sm);
+      padding: 0.62rem 1.1rem;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--action);
+      color: #fff;
+      border: 1px solid var(--action);
+    }
+
+    .btn-primary:hover { background: var(--action-hover); border-color: var(--action-hover); }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-input);
+    }
+
+    .btn-secondary:hover { background: var(--subtle); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-3);
+      border: 0;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8125rem;
+    }
+
+    .btn-ghost:hover { color: var(--text); background: var(--bg); }
+
+    :focus-visible { outline: 2px solid var(--action); outline-offset: 2px; }
+
+    /* Summary & collapsible details */
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.5rem;
+      margin: 0;
+    }
+
+    .kv-item { min-width: 0; }
+    .kv-item.full { grid-column: 1 / -1; }
+
+    .kv-item dt {
+      font-size: 0.76rem;
+      color: var(--text-3);
+      margin-bottom: 0.15rem;
+    }
+
+    .kv-item dd {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    details {
+      margin-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.9rem;
+    }
+
+    summary {
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-2);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    summary:hover { color: var(--text); }
+
+    .details-body { margin-top: 0.9rem; }
+
+    .history {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .history li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--text-2);
+    }
+
+    .history li:last-child { border-bottom: 0; }
+    .history strong { color: var(--text); font-weight: 500; }
+    .history time { color: var(--text-3); white-space: nowrap; font-size: 0.78rem; }
+
+    /* NIR Queue */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .filter {
+      font-size: 0.8rem;
+      padding: 0.36rem 0.75rem;
+      background: transparent;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    .filter[aria-pressed="true"] {
+      background: var(--action-soft);
+      border-color: #cfe3f6;
+      color: var(--action);
+      font-weight: 600;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--subtle);
+      color: var(--text-3);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.85rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    td:first-child { white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+    tr.active-row { background: #fafcff; }
+
+    .nir-bar {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .nir-bar-text {
+      font-size: 0.875rem;
+      color: var(--text-2);
+    }
+
+    .nir-bar-text strong { color: var(--text); display: block; margin-bottom: 0.15rem; }
+
+    /* RT layout */
+    .rt-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .rt-panel {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1.35rem;
+    }
+
+    fieldset { border: 0; margin: 0; padding: 0; }
+    legend { font-size: 0.84rem; font-weight: 500; color: var(--text); margin-bottom: 0.55rem; }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .seg label {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .seg label.selected {
+      border-color: var(--action);
+      background: var(--action-soft);
+      color: var(--action);
+    }
+
+    .prio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.5rem;
+    }
+
+    .prio {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+      padding: 0.6rem 0.75rem;
+      background: var(--surface);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.84rem;
+    }
+
+    .prio span { font-size: 0.75rem; color: var(--text-3); }
+    .prio.selected { border-color: var(--action); background: var(--action-soft); }
+
+    .dest-line {
+      margin-top: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-2);
+    }
+
+    .empty {
+      padding: 2.25rem 1rem;
+      text-align: center;
+      color: var(--text-2);
+    }
+
+    .empty p { margin: 0 0 1rem; }
+
+    .footnote {
+      margin-top: 1.5rem;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-3);
+    }
+
+    @media (max-width: 52rem) {
+      .rt-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    }
+
+    @media (max-width: 38rem) {
+      .topbar-inner, main { padding-left: 1rem; padding-right: 1rem; }
+      .card { padding: 1.25rem 1rem; }
+      .grid, .kv-list, .seg, .prio-grid { grid-template-columns: 1fr; }
+      .role-tabs { width: 100%; }
+      .role-tab { flex: 1; text-align: center; padding: 0.45rem 0.4rem; }
+      .controls { width: 100%; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>Coloproctologia</h1>
+        <span>HUB · Encaminhamento</span>
+      </div>
+      <div class="controls">
+        <div class="role-tabs" role="tablist" aria-label="Perfil de demonstração">
+          <button type="button" class="role-tab" role="tab" id="tab-solicitante" aria-controls="view-solicitante" aria-selected="true" data-role="solicitante">Solicitante</button>
+          <button type="button" class="role-tab" role="tab" id="tab-nir" aria-controls="view-nir" aria-selected="false" data-role="nir">NIR</button>
+          <button type="button" class="role-tab" role="tab" id="tab-rt" aria-controls="view-rt" aria-selected="false" data-role="rt">RT</button>
+        </div>
+        <button type="button" class="btn-ghost" id="btn-reset">Reiniciar</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Linha discreta de etapas (inclui Central de Marcação e Central Telefônica) -->
+    <ol class="stepper" id="stepper" aria-label="Etapas do encaminhamento DEMO-001">
+      <li class="step current" data-step="0"><span class="step-dot"></span>Solicitante</li>
+      <li class="step-sep" aria-hidden="true"></li>
+      <li class="step" data-step="1"><span class="step-dot"></span>Central de Marcação</li>
+      <li class="step-sep" aria-hidden="true"></li>
+      <li class="step" data-step="2"><span class="step-dot"></span>NIR</li>
+      <li class="step-sep" aria-hidden="true"></li>
+      <li class="step" data-step="3"><span class="step-dot"></span>RT</li>
+      <li class="step-sep" aria-hidden="true"></li>
+      <li class="step" data-step="4"><span class="step-dot"></span>Central Telefônica</li>
+    </ol>
+
+    <!-- ==================== SOLICITANTE ==================== -->
+    <section class="card" id="view-solicitante" role="tabpanel" aria-labelledby="tab-solicitante">
+      <!-- Formulário -->
+      <div id="sol-form-wrap">
+        <div class="card-head">
+          <div>
+            <h2 id="sol-heading" tabindex="-1">Novo encaminhamento</h2>
+            <p class="card-meta" id="sol-meta">Pedido DEMO-001 · Caso fictício</p>
+          </div>
+          <span class="pill" id="sol-pill">Rascunho</span>
+        </div>
+
+        <div class="callout warn" id="sol-return-box" role="alert" hidden>
+          <strong>Devolvido pelo RT para complementação</strong>
+          <p id="sol-return-reason"></p>
+          <p id="sol-return-items" style="font-size:0.82rem;"></p>
+        </div>
+
+        <form id="request-form" novalidate>
+          <div class="block">
+            <h3 class="block-title">Identificação</h3>
+            <div class="grid">
+              <div class="field">
+                <label for="f-paciente">Paciente (fictício)</label>
+                <input type="text" id="f-paciente" value="Paciente Fictício 01">
+              </div>
+              <div class="field">
+                <label for="f-prontuario">Prontuário HUB</label>
+                <input type="text" id="f-prontuario" value="PRONT-000123" placeholder="Ex.: PRONT-000123">
+              </div>
+              <div class="field">
+                <label for="f-documento">CPF ou Cartão SUS (a definir)</label>
+                <input type="text" id="f-documento" value="000.000.000-00" placeholder="Dados fictícios">
+              </div>
+              <div class="field">
+                <label for="f-origem">Origem</label>
+                <select id="f-origem">
+                  <option value="UBS fictícia (APS)">UBS fictícia (APS)</option>
+                  <option value="Outra especialidade do HUB">Outra especialidade do HUB</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3 class="block-title">Quadro clínico</h3>
+            <div class="grid">
+              <div class="field full" id="wrap-motivo">
+                <label for="f-motivo">Motivo do encaminhamento *</label>
+                <textarea id="f-motivo" rows="2" aria-describedby="err-motivo">Perda de peso, alteração do hábito intestinal e sangramento anorretal.</textarea>
+                <span class="field-error" id="err-motivo" role="alert" hidden></span>
+              </div>
+              <div class="field">
+                <label for="f-tempo">Tempo de evolução</label>
+                <input type="text" id="f-tempo" placeholder="Ex.: 3 meses">
+              </div>
+              <div class="field">
+                <label for="f-hipotese">Suspeita inicial</label>
+                <input type="text" id="f-hipotese" placeholder="Opcional">
+              </div>
+              <div class="field full">
+                <label for="f-historia">História clínica e evolução</label>
+                <textarea id="f-historia" rows="3" placeholder="Evolução dos sintomas, sinais de alarme e condutas prévias."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="block">
+            <h3 class="block-title">Antecedentes, medicamentos e exames</h3>
+            <div class="grid">
+              <div class="field">
+                <label for="f-antecedentes">Antecedentes relevantes</label>
+                <textarea id="f-antecedentes" rows="2" placeholder="Comorbidades, cirurgias, histórico familiar."></textarea>
+              </div>
+              <div class="field">
+                <label for="f-medicamentos">Medicamentos em uso</label>
+                <textarea id="f-medicamentos" rows="2" placeholder="Uso contínuo ou recente."></textarea>
+              </div>
+              <div class="field full">
+                <label for="f-exames">Exames relevantes</label>
+                <div class="checks" style="margin-bottom:0.45rem;">
+                  <label class="check"><input type="checkbox" name="examesMarcados" value="Laboratoriais"> Laboratoriais</label>
+                  <label class="check"><input type="checkbox" name="examesMarcados" value="Sangue oculto"> Sangue oculto</label>
+                  <label class="check"><input type="checkbox" name="examesMarcados" value="Colonoscopia"> Colonoscopia</label>
+                  <label class="check"><input type="checkbox" name="examesMarcados" value="Imagem"> Imagem</label>
+                </div>
+                <textarea id="f-exames" rows="2" placeholder="Datas e principais achados."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary" id="btn-submit">Enviar encaminhamento</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Acompanhamento -->
+      <div id="sol-track-wrap" hidden>
+        <div class="card-head">
+          <div>
+            <h2 id="sol-track-heading" tabindex="-1">Pedido DEMO-001</h2>
+            <p class="card-meta" id="sol-track-meta"></p>
+          </div>
+          <span class="pill active" id="sol-track-pill"></span>
+        </div>
+
+        <div class="callout" id="sol-outcome" hidden>
+          <strong id="sol-outcome-title"></strong>
+          <p id="sol-outcome-channel"></p>
+          <p id="sol-outcome-guidance" style="margin-top:0.4rem;"></p>
+        </div>
+
+        <dl class="kv-list" id="sol-summary-brief"></dl>
+
+        <details>
+          <summary>Ver todos os dados enviados</summary>
+          <div class="details-body">
+            <dl class="kv-list" id="sol-summary-full"></dl>
+          </div>
+        </details>
+
+        <details open>
+          <summary>Histórico do percurso</summary>
+          <div class="details-body">
+            <ul class="history" id="sol-history"></ul>
+          </div>
+        </details>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="btn-sol-to-nir" hidden>Continuar como NIR</button>
+          <button type="button" class="btn-primary" id="btn-sol-to-rt" hidden>Continuar como RT</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NIR ==================== -->
+    <section class="card" id="view-nir" role="tabpanel" aria-labelledby="tab-nir" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="nir-heading" tabindex="-1">Fila de Coloproctologia</h2>
+          <p class="card-meta" id="nir-meta"></p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filtrar por status">
+        <button type="button" class="filter" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter" data-filter="received" aria-pressed="false">Recebido</button>
+        <button type="button" class="filter" data-filter="with_rt" aria-pressed="false">Com RT</button>
+        <button type="button" class="filter" data-filter="returned" aria-pressed="false">Devolvido</button>
+        <button type="button" class="filter" data-filter="evaluated" aria-pressed="false">Avaliado</button>
+        <button type="button" class="filter" data-filter="completed" aria-pressed="false">Concluído</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Origem</th>
+              <th>Status</th>
+              <th>RT</th>
+              <th>Destino</th>
+            </tr>
+          </thead>
+          <tbody id="nir-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="nir-bar" id="nir-bar">
+        <div class="nir-bar-text">
+          <strong id="nir-bar-title"></strong>
+          <span id="nir-bar-desc"></span>
+        </div>
+        <div id="nir-bar-actions"></div>
+      </div>
+    </section>
+
+    <!-- ==================== RT DE COLOPROCTOLOGIA ==================== -->
+    <section class="card" id="view-rt" role="tabpanel" aria-labelledby="tab-rt" hidden>
+      <div class="card-head">
+        <div>
+          <h2 id="rt-heading" tabindex="-1">Avaliação · RT de Coloproctologia</h2>
+          <p class="card-meta">Pedido DEMO-001</p>
+        </div>
+        <span class="pill" id="rt-pill"></span>
+      </div>
+
+      <div class="empty" id="rt-empty" hidden>
+        <p id="rt-empty-msg"></p>
+        <button type="button" class="btn-secondary" id="rt-empty-btn"></button>
+      </div>
+
+      <div class="rt-grid" id="rt-work" hidden>
+        <div>
+          <div class="callout warn" id="rt-resub-box" hidden>
+            <strong>Pedido complementado e reenviado</strong>
+            <p id="rt-resub-reason"></p>
+          </div>
+          <dl class="kv-list" id="rt-clinical"></dl>
+        </div>
+
+        <div class="rt-panel">
+          <div id="rt-done" hidden>
+            <div class="callout ok" style="margin-bottom:1rem;">
+              <strong id="rt-done-title"></strong>
+              <p id="rt-done-guidance"></p>
+            </div>
+            <button type="button" class="btn-primary" id="btn-rt-to-nir" style="width:100%;">Seguir no NIR</button>
+          </div>
+
+          <form id="rt-form" novalidate>
+            <fieldset>
+              <legend>Decisão</legend>
+              <div class="seg">
+                <label id="opt-return"><input type="radio" name="rtDecision" value="return"> Devolver</label>
+                <label id="opt-classify"><input type="radio" name="rtDecision" value="classify"> Classificar</label>
+              </div>
+              <span class="field-error" id="err-decision" role="alert" hidden></span>
+            </fieldset>
+
+            <!-- Devolver -->
+            <div id="rt-return-fields" hidden>
+              <div class="field" style="margin-bottom:0.85rem;">
+                <span style="font-size:0.8rem; color:var(--text-3);">O que falta (opcional)</span>
+                <div class="checks">
+                  <label class="check"><input type="checkbox" name="missingItems" value="História e evolução"> História</label>
+                  <label class="check"><input type="checkbox" name="missingItems" value="Antecedentes"> Antecedentes</label>
+                  <label class="check"><input type="checkbox" name="missingItems" value="Medicamentos"> Medicamentos</label>
+                  <label class="check"><input type="checkbox" name="missingItems" value="Exames"> Exames</label>
+                </div>
+              </div>
+              <div class="field" id="wrap-return-reason">
+                <label for="rt-return-reason">Motivo da devolução *</label>
+                <textarea id="rt-return-reason" rows="3" aria-describedby="err-return-reason" placeholder="Descreva o que falta para classificar."></textarea>
+                <span class="field-error" id="err-return-reason" role="alert" hidden></span>
+              </div>
+            </div>
+
+            <!-- Classificar -->
+            <div id="rt-classify-fields" hidden>
+              <fieldset style="margin-bottom:0.9rem;" id="wrap-priority">
+                <legend>Prioridade manual *</legend>
+                <div class="prio-grid">
+                  <label class="prio" data-p="P1">
+                    <strong><input type="radio" name="rtPriority" value="P1"> P1</strong>
+                    <span>Prioritário no HUB</span>
+                  </label>
+                  <label class="prio" data-p="P2">
+                    <strong><input type="radio" name="rtPriority" value="P2"> P2</strong>
+                    <span>Vagas remanescentes</span>
+                  </label>
+                  <label class="prio" data-p="P3">
+                    <strong><input type="radio" name="rtPriority" value="P3"> P3</strong>
+                    <span>Retorno à APS</span>
+                  </label>
+                  <label class="prio" data-p="Sem critérios">
+                    <strong><input type="radio" name="rtPriority" value="Sem critérios"> Sem critérios</strong>
+                    <span>Retorno à APS</span>
+                  </label>
+                </div>
+                <span class="field-error" id="err-priority" role="alert" hidden></span>
+                <p class="dest-line" id="rt-dest-preview" hidden></p>
+              </fieldset>
+
+              <div class="field" id="wrap-guidance">
+                <label for="rt-guidance">Orientação *</label>
+                <textarea id="rt-guidance" rows="3" aria-describedby="err-guidance" placeholder="Orientação ao NIR ou à Atenção Básica."></textarea>
+                <span class="field-error" id="err-guidance" role="alert" hidden></span>
+              </div>
+            </div>
+
+            <div class="actions" style="margin-top:1.15rem; padding-top:1rem;">
+              <button type="submit" class="btn-primary" style="width:100%;">Confirmar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <p class="footnote">
+      Simulação local com dados fictícios · CPF/Cartão SUS, obrigatoriedade, critérios clínicos e integração com prontuário em aberto com o HUB.
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      const $ = (id) => document.getElementById(id);
+
+      const DEST = {
+        'P1': {
+          label: 'Agendamento prioritário no HUB',
+          nirBtn: 'Agendar prioritário · Central Telefônica',
+          done: 'Agendamento prioritário registrado; Central Telefônica confirma a consulta com o paciente.'
+        },
+        'P2': {
+          label: 'Vagas remanescentes no HUB',
+          nirBtn: 'Agendar vagas remanescentes · Central Telefônica',
+          done: 'Agendamento em vagas remanescentes registrado; Central Telefônica confirma com o paciente.'
+        },
+        'P3': {
+          label: 'Retorno à Atenção Básica',
+          nirBtn: 'Acionar Central Telefônica (retorno à APS)',
+          done: 'Central Telefônica orienta retorno à Atenção Básica (APS/UBS).'
+        },
+        'Sem critérios': {
+          label: 'Retorno à Atenção Básica',
+          nirBtn: 'Acionar Central Telefônica (retorno à APS)',
+          done: 'Central Telefônica orienta retorno à Atenção Básica por ausência de critérios.'
+        }
+      };
+
+      const STATUS = {
+        draft: { text: 'Rascunho', cls: '' },
+        received: { text: 'Recebido', cls: 'active' },
+        with_rt: { text: 'Com RT', cls: 'active' },
+        returned: { text: 'Devolvido', cls: 'warn' },
+        evaluated: { text: 'Avaliado', cls: 'active' },
+        completed: { text: 'Concluído', cls: 'ok' }
+      };
+
+      const STATIC_ROWS = [
+        { id: 'DEMO-002', origem: 'UBS fictícia (APS)', status: 'with_rt', prio: '—', dest: 'Aguardando RT' },
+        { id: 'DEMO-003', origem: 'Outra especialidade do HUB', status: 'completed', prio: 'P2', dest: 'Vagas remanescentes' }
+      ];
+
+      function createState() {
+        return {
+          role: 'solicitante',
+          filter: 'all',
+          status: 'draft',
+          revision: 0,
+          form: {
+            paciente: 'Paciente Fictício 01',
+            prontuario: 'PRONT-000123',
+            documento: '000.000.000-00',
+            origem: 'UBS fictícia (APS)',
+            motivo: 'Perda de peso, alteração do hábito intestinal e sangramento anorretal.',
+            tempo: '',
+            hipotese: '',
+            historia: '',
+            antecedentes: '',
+            medicamentos: '',
+            examesMarcados: [],
+            exames: ''
+          },
+          returnReason: '',
+          returnItems: [],
+          wasReturned: false,
+          priority: '',
+          guidance: '',
+          history: []
+        };
+      }
+
+      let s = createState();
+
+      const timeNow = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      const log = (actor, text) => s.history.unshift({ actor, text, time: timeNow() });
+
+      function setErr(wrapId, errId, msg) {
+        if (wrapId) $(wrapId).classList.toggle('has-error', Boolean(msg));
+        const el = $(errId);
+        el.textContent = msg || '';
+        el.hidden = !msg;
+      }
+
+      function clearErrs() {
+        setErr('wrap-motivo', 'err-motivo', '');
+        setErr(null, 'err-decision', '');
+        setErr('wrap-return-reason', 'err-return-reason', '');
+        setErr('wrap-priority', 'err-priority', '');
+        setErr('wrap-guidance', 'err-guidance', '');
+      }
+
+      function setRole(role, focus = true) {
+        s.role = role;
+        document.querySelectorAll('.role-tab').forEach((t) => {
+          t.setAttribute('aria-selected', String(t.dataset.role === role));
+        });
+        ['solicitante', 'nir', 'rt'].forEach((r) => { $(`view-${r}`).hidden = r !== role; });
+        render();
+        if (focus) {
+          const target = role === 'solicitante'
+            ? (s.status === 'draft' || s.status === 'returned' ? 'sol-heading' : 'sol-track-heading')
+            : role === 'nir' ? 'nir-heading' : 'rt-heading';
+          $(target)?.focus();
+        }
+      }
+
+      function fillKV(id, items) {
+        const dl = $(id);
+        dl.replaceChildren();
+        for (const { k, v, full } of items) {
+          const div = document.createElement('div');
+          div.className = full ? 'kv-item full' : 'kv-item';
+          const dt = document.createElement('dt');
+          const dd = document.createElement('dd');
+          dt.textContent = k;
+          dd.textContent = v && String(v).trim() ? String(v).trim() : '—';
+          div.append(dt, dd);
+          dl.append(div);
+        }
+      }
+
+      function clinicalKV() {
+        const f = s.form;
+        const ex = [f.examesMarcados.join(', '), f.exames.trim()].filter(Boolean).join('\n');
+        return [
+          { k: 'Paciente', v: f.paciente },
+          { k: 'Prontuário HUB', v: f.prontuario },
+          { k: 'CPF / Cartão SUS', v: f.documento },
+          { k: 'Origem', v: f.origem },
+          { k: 'Motivo', v: f.motivo, full: true },
+          { k: 'Tempo de evolução', v: f.tempo },
+          { k: 'Suspeita inicial', v: f.hipotese },
+          { k: 'História clínica e evolução', v: f.historia, full: true },
+          { k: 'Antecedentes', v: f.antecedentes },
+          { k: 'Medicamentos em uso', v: f.medicamentos },
+          { k: 'Exames', v: ex, full: true }
+        ];
+      }
+
+      function renderStepper() {
+        const steps = Array.from(document.querySelectorAll('#stepper .step'));
+        steps.forEach((el) => el.classList.remove('done', 'current', 'returned'));
+        const map = {
+          draft: [0],
+          received: [2],
+          with_rt: [3],
+          returned: [0, 3],
+          evaluated: [4],
+          completed: []
+        };
+        if (s.status === 'returned') {
+          steps[0].classList.add('returned');
+          steps[1].classList.add('done');
+          steps[2].classList.add('done');
+          steps[3].classList.add('returned');
+          return;
+        }
+        const cur = map[s.status][0];
+        steps.forEach((el, idx) => {
+          if (s.status === 'completed' || idx < cur) el.classList.add('done');
+          else if (idx === cur) el.classList.add('current');
+        });
+      }
+
+      function renderSolicitante() {
+        const editing = s.status === 'draft' || s.status === 'returned';
+        $('sol-form-wrap').hidden = !editing;
+        $('sol-track-wrap').hidden = editing;
+
+        if (editing) {
+          const ret = s.status === 'returned';
+          $('f-paciente').value = s.form.paciente;
+          $('f-prontuario').value = s.form.prontuario;
+          $('f-documento').value = s.form.documento;
+          $('f-origem').value = s.form.origem;
+          $('f-motivo').value = s.form.motivo;
+          $('f-tempo').value = s.form.tempo;
+          $('f-hipotese').value = s.form.hipotese;
+          $('f-historia').value = s.form.historia;
+          $('f-antecedentes').value = s.form.antecedentes;
+          $('f-medicamentos').value = s.form.medicamentos;
+          $('f-exames').value = s.form.exames;
+          document.querySelectorAll('input[name="examesMarcados"]').forEach((c) => {
+            c.checked = s.form.examesMarcados.includes(c.value);
+          });
+
+          $('sol-heading').textContent = ret ? 'Complementar encaminhamento' : 'Novo encaminhamento';
+          $('sol-meta').textContent = ret ? 'Pedido DEMO-001 · Dados preservados para reenvio' : 'Pedido DEMO-001 · Caso fictício';
+          $('sol-pill').textContent = ret ? 'Devolvido' : 'Rascunho';
+          $('sol-pill').className = ret ? 'pill warn' : 'pill';
+          $('btn-submit').textContent = ret ? 'Reenviar mesmo pedido' : 'Enviar encaminhamento';
+
+          $('sol-return-box').hidden = !ret;
+          if (ret) {
+            $('sol-return-reason').textContent = s.returnReason;
+            $('sol-return-items').textContent = s.returnItems.length ? `Itens sinalizados: ${s.returnItems.join(', ')}` : '';
+          }
+          return;
+        }
+
+        const st = STATUS[s.status];
+        $('sol-track-pill').textContent = st.text;
+        $('sol-track-pill').className = `pill ${st.cls}`.trim();
+        $('sol-track-meta').textContent = s.wasReturned
+          ? `Envio nº ${s.revision} (complementado) · Recebimento registrado pela Central de Marcação`
+          : `Envio nº ${s.revision} · Recebimento registrado pela Central de Marcação`;
+
+        const out = $('sol-outcome');
+        if (s.status === 'evaluated' || s.status === 'completed') {
+          const d = DEST[s.priority];
+          out.hidden = false;
+          out.className = s.status === 'completed' ? 'callout ok' : 'callout';
+          $('sol-outcome-title').textContent = `${s.priority} — ${d.label}`;
+          $('sol-outcome-channel').textContent = s.status === 'completed'
+            ? d.done
+            : 'Aguardando registro do NIR e comunicação pela Central Telefônica.';
+          $('sol-outcome-guidance').textContent = `Orientação: ${s.guidance}`;
+        } else {
+          out.hidden = true;
+        }
+
+        fillKV('sol-summary-brief', [
+          { k: 'Paciente', v: s.form.paciente },
+          { k: 'Prontuário / Documento', v: `${s.form.prontuario || '—'} · ${s.form.documento || '—'}` },
+          { k: 'Origem', v: s.form.origem },
+          { k: 'Motivo', v: s.form.motivo, full: true }
+        ]);
+        fillKV('sol-summary-full', clinicalKV());
+
+        const ul = $('sol-history');
+        ul.replaceChildren();
+        for (const h of s.history) {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          const strong = document.createElement('strong');
+          strong.textContent = `${h.actor}: `;
+          span.append(strong, document.createTextNode(h.text));
+          const t = document.createElement('time');
+          t.textContent = h.time;
+          li.append(span, t);
+          ul.append(li);
+        }
+
+        $('btn-sol-to-nir').hidden = !(s.status === 'received' || s.status === 'evaluated');
+        $('btn-sol-to-rt').hidden = s.status !== 'with_rt';
+      }
+
+      function renderNIR() {
+        const rows = [];
+        if (s.status !== 'draft') {
+          rows.push({
+            id: 'DEMO-001',
+            origem: s.form.origem,
+            status: s.status,
+            prio: s.priority || '—',
+            dest: s.priority ? DEST[s.priority].label : (s.status === 'returned' ? 'Complementação' : 'Triagem RT'),
+            active: true
+          });
+        }
+        rows.push(...STATIC_ROWS);
+
+        $('nir-meta').textContent = `${rows.length} pedidos na fila`;
+        document.querySelectorAll('.filter').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b.dataset.filter === s.filter));
+        });
+
+        const list = s.filter === 'all' ? rows : rows.filter((r) => r.status === s.filter);
+        const tbody = $('nir-tbody');
+        tbody.replaceChildren();
+
+        if (!list.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 5;
+          td.style.color = 'var(--text-3)';
+          td.textContent = 'Nenhum pedido neste status.';
+          tr.append(td);
+          tbody.append(tr);
+        } else {
+          for (const r of list) {
+            const tr = document.createElement('tr');
+            if (r.active) tr.className = 'active-row';
+            const st = STATUS[r.status];
+
+            const td1 = document.createElement('td');
+            const b = document.createElement('strong');
+            b.textContent = r.id;
+            td1.append(b);
+
+            const td2 = document.createElement('td');
+            td2.textContent = r.origem;
+
+            const td3 = document.createElement('td');
+            const p = document.createElement('span');
+            p.className = `pill ${st.cls}`.trim();
+            p.textContent = st.text;
+            td3.append(p);
+
+            const td4 = document.createElement('td');
+            td4.textContent = r.prio;
+
+            const td5 = document.createElement('td');
+            td5.textContent = r.dest;
+
+            tr.append(td1, td2, td3, td4, td5);
+            tbody.append(tr);
+          }
+        }
+
+        const title = $('nir-bar-title');
+        const desc = $('nir-bar-desc');
+        const act = $('nir-bar-actions');
+        act.replaceChildren();
+
+        const addBtn = (label, primary, fn) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = primary ? 'btn-primary' : 'btn-secondary';
+          btn.textContent = label;
+          btn.addEventListener('click', fn);
+          act.append(btn);
+        };
+
+        if (s.status === 'draft') {
+          title.textContent = 'DEMO-001 em preenchimento';
+          desc.textContent = 'Envie o pedido na visão do Solicitante para entrar na fila.';
+          addBtn('Ir para Solicitante', false, () => setRole('solicitante'));
+        } else if (s.status === 'received') {
+          title.textContent = 'DEMO-001 recebido via Central de Marcação';
+          desc.textContent = s.form.motivo;
+          addBtn('Encaminhar ao RT', true, () => {
+            s.status = 'with_rt';
+            log('NIR', 'Encaminhou DEMO-001 ao RT de Coloproctologia.');
+            render();
+          });
+        } else if (s.status === 'with_rt') {
+          title.textContent = 'DEMO-001 em avaliação pelo RT';
+          desc.textContent = 'Aguardando decisão clínica.';
+          addBtn('Abrir visão do RT', true, () => setRole('rt'));
+        } else if (s.status === 'returned') {
+          title.textContent = 'DEMO-001 devolvido para complementação';
+          desc.textContent = `Motivo do RT: ${s.returnReason}`;
+          addBtn('Abrir Solicitante', false, () => setRole('solicitante'));
+        } else if (s.status === 'evaluated') {
+          const d = DEST[s.priority];
+          title.textContent = `DEMO-001 avaliado: ${s.priority} — ${d.label}`;
+          desc.textContent = `Orientação do RT: ${s.guidance}`;
+          addBtn(d.nirBtn, true, () => {
+            s.status = 'completed';
+            log('NIR / Central Telefônica', d.done);
+            render();
+          });
+        } else {
+          title.textContent = `DEMO-001 concluído (${s.priority})`;
+          desc.textContent = DEST[s.priority].done;
+          addBtn('Ver no Solicitante', false, () => setRole('solicitante'));
+        }
+      }
+
+      function renderRT() {
+        const st = STATUS[s.status];
+        $('rt-pill').textContent = st.text;
+        $('rt-pill').className = `pill ${st.cls}`.trim();
+
+        const waiting = s.status === 'draft' || s.status === 'received' || s.status === 'returned';
+        $('rt-empty').hidden = !waiting;
+        $('rt-work').hidden = waiting;
+
+        if (waiting) {
+          if (s.status === 'draft') {
+            $('rt-empty-msg').textContent = 'Nenhum pedido enviado pelo Solicitante.';
+            $('rt-empty-btn').textContent = 'Ir para Solicitante';
+            $('rt-empty-btn').onclick = () => setRole('solicitante');
+          } else if (s.status === 'received') {
+            $('rt-empty-msg').textContent = 'DEMO-001 aguarda encaminhamento na fila do NIR.';
+            $('rt-empty-btn').textContent = 'Abrir fila do NIR';
+            $('rt-empty-btn').onclick = () => setRole('nir');
+          } else {
+            $('rt-empty-msg').textContent = 'DEMO-001 devolvido para complementação. Aguardando reenvio.';
+            $('rt-empty-btn').textContent = 'Abrir Solicitante';
+            $('rt-empty-btn').onclick = () => setRole('solicitante');
+          }
+          return;
+        }
+
+        $('rt-resub-box').hidden = !s.wasReturned;
+        if (s.wasReturned) $('rt-resub-reason').textContent = `Devolução anterior: ${s.returnReason}`;
+
+        fillKV('rt-clinical', clinicalKV());
+
+        const done = s.status === 'evaluated' || s.status === 'completed';
+        $('rt-form').hidden = done;
+        $('rt-done').hidden = !done;
+        if (done) {
+          $('rt-done-title').textContent = `${s.priority} — ${DEST[s.priority].label}`;
+          $('rt-done-guidance').textContent = s.guidance;
+        }
+      }
+
+      function syncRTUI() {
+        const dec = document.querySelector('input[name="rtDecision"]:checked')?.value || '';
+        $('opt-return').classList.toggle('selected', dec === 'return');
+        $('opt-classify').classList.toggle('selected', dec === 'classify');
+        $('rt-return-fields').hidden = dec !== 'return';
+        $('rt-classify-fields').hidden = dec !== 'classify';
+
+        const prio = document.querySelector('input[name="rtPriority"]:checked')?.value || '';
+        document.querySelectorAll('.prio').forEach((el) => {
+          el.classList.toggle('selected', el.dataset.p === prio);
+        });
+
+        const prev = $('rt-dest-preview');
+        if (dec === 'classify' && prio && DEST[prio]) {
+          prev.hidden = false;
+          prev.textContent = `Destino (slide 6): ${DEST[prio].label}`;
+        } else {
+          prev.hidden = true;
+        }
+      }
+
+      function render() {
+        renderStepper();
+        renderSolicitante();
+        renderNIR();
+        renderRT();
+        syncRTUI();
+      }
+
+      document.querySelectorAll('.role-tab').forEach((t) => t.addEventListener('click', () => setRole(t.dataset.role)));
+      document.querySelectorAll('.filter').forEach((b) => b.addEventListener('click', () => { s.filter = b.dataset.filter; renderNIR(); }));
+
+      $('request-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrs();
+        const motivo = $('f-motivo').value.trim();
+        if (!motivo) {
+          setErr('wrap-motivo', 'err-motivo', 'Informe o motivo do encaminhamento.');
+          $('f-motivo').focus();
+          return;
+        }
+        const resub = s.status === 'returned';
+        s.form = {
+          paciente: $('f-paciente').value.trim() || 'Paciente Fictício 01',
+          prontuario: $('f-prontuario').value.trim(),
+          documento: $('f-documento').value.trim(),
+          origem: $('f-origem').value,
+          motivo,
+          tempo: $('f-tempo').value.trim(),
+          hipotese: $('f-hipotese').value.trim(),
+          historia: $('f-historia').value.trim(),
+          antecedentes: $('f-antecedentes').value.trim(),
+          medicamentos: $('f-medicamentos').value.trim(),
+          examesMarcados: Array.from(document.querySelectorAll('input[name="examesMarcados"]:checked')).map((c) => c.value),
+          exames: $('f-exames').value.trim()
+        };
+        s.revision += 1;
+        s.status = 'received';
+        if (resub) {
+          s.wasReturned = true;
+          log('Solicitante', 'Complementou e reenviou DEMO-001 (recebido pela Central de Marcação).');
+        } else {
+          log('Solicitante', 'Enviou DEMO-001 (recebimento registrado pela Central de Marcação).');
+        }
+        $('rt-form').reset();
+        render();
+        $('sol-track-heading').focus();
+      });
+
+      $('f-motivo').addEventListener('input', () => setErr('wrap-motivo', 'err-motivo', ''));
+      $('btn-sol-to-nir').addEventListener('click', () => setRole('nir'));
+      $('btn-sol-to-rt').addEventListener('click', () => setRole('rt'));
+      $('btn-rt-to-nir').addEventListener('click', () => setRole('nir'));
+
+      document.querySelectorAll('input[name="rtDecision"], input[name="rtPriority"]').forEach((i) => {
+        i.addEventListener('change', () => { clearErrs(); syncRTUI(); });
+      });
+      $('rt-return-reason').addEventListener('input', () => setErr('wrap-return-reason', 'err-return-reason', ''));
+      $('rt-guidance').addEventListener('input', () => setErr('wrap-guidance', 'err-guidance', ''));
+
+      $('rt-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        clearErrs();
+        const dec = document.querySelector('input[name="rtDecision"]:checked')?.value;
+        if (!dec) {
+          setErr(null, 'err-decision', 'Escolha devolver ou classificar.');
+          return;
+        }
+        if (dec === 'return') {
+          const reason = $('rt-return-reason').value.trim();
+          if (!reason) {
+            setErr('wrap-return-reason', 'err-return-reason', 'Informe o motivo da devolução.');
+            $('rt-return-reason').focus();
+            return;
+          }
+          s.returnReason = reason;
+          s.returnItems = Array.from(document.querySelectorAll('input[name="missingItems"]:checked')).map((c) => c.value);
+          s.status = 'returned';
+          log('RT', `Devolveu DEMO-001 para complementação: ${reason}`);
+          render();
+          return;
+        }
+        const prio = document.querySelector('input[name="rtPriority"]:checked')?.value;
+        if (!prio) {
+          setErr('wrap-priority', 'err-priority', 'Selecione P1, P2, P3 ou Sem critérios.');
+          return;
+        }
+        const guidance = $('rt-guidance').value.trim();
+        if (!guidance) {
+          setErr('wrap-guidance', 'err-guidance', 'Registre uma orientação.');
+          $('rt-guidance').focus();
+          return;
+        }
+        s.priority = prio;
+        s.guidance = guidance;
+        s.status = 'evaluated';
+        log('RT', `Classificou DEMO-001 como ${prio} (${DEST[prio].label}).`);
+        render();
+      });
+
+      $('btn-reset').addEventListener('click', () => {
+        s = createState();
+        clearErrs();
+        $('rt-form').reset();
+        setRole('solicitante');
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

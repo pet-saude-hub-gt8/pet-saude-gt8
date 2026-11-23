@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1680 1160" width="1680" height="1160">
+  <g id="quadro-comparativo-coloproctologia">
+    <!-- Fundo editorial claro -->
+    <rect id="fundo-quadro" x="0" y="0" width="1680" height="1160" fill="#FAF9F7"/>
+
+    <!-- ==================== CABEÇALHO ==================== -->
+    <g id="cabecalho-quadro">
+      <text id="cabecalho-kicker" x="72" y="56" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.4" fill="#6B7280">COLOPROCTOLOGIA · ENCAMINHAMENTO AMBULATORIAL</text>
+      <text id="cabecalho-titulo" x="72" y="90" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="24" font-weight="600" fill="#111827">Fluxo de Encaminhamento: Processo Atual vs. Proposta Digital</text>
+      <text id="cabecalho-subtitulo" x="72" y="114" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13" font-weight="400" fill="#4B5563">Quadro comparativo alinhado por etapa · Critérios clínicos e regras de prazo em aberto</text>
+      <line id="divisor-cabecalho" x1="72" y1="136" x2="1608" y2="136" stroke="#E5E7EB" stroke-width="1"/>
+    </g>
+
+    <!-- Divisor vertical entre os dois fluxos -->
+    <line id="divisor-colunas" x1="788" y1="156" x2="788" y2="916" stroke="#E5E7EB" stroke-width="1"/>
+
+    <!-- ==================== COLUNA ESQUERDA: PROCESSO ATUAL ==================== -->
+    <g id="fluxo-atual">
+      <g id="atual-cabecalho">
+        <text id="atual-titulo" x="72" y="176" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#111827">Processo atual</text>
+        <text id="atual-referencia" x="72" y="198" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">Base: slide 6 do workshop CAGIHs–HUB · Tramitação em papel</text>
+      </g>
+
+      <!-- Etapa 1A: Paciente -->
+      <g id="atual-etapa-paciente">
+        <rect id="atual-caixa-paciente" x="260" y="236" width="300" height="58" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-paciente" x="278" y="257" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">PACIENTE</text>
+        <text id="atual-acao-paciente" x="278" y="278" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Entrega o pedido em papel</text>
+      </g>
+
+      <!-- Conector 1A -> 1B -->
+      <g id="atual-conector-paciente-central">
+        <line id="atual-linha-paciente-central" x1="410" y1="294" x2="410" y2="334" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="atual-seta-paciente-central" points="406,327 414,327 410,335" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 1B: Central de Marcação -->
+      <g id="atual-etapa-central-marcacao">
+        <rect id="atual-caixa-central-marcacao" x="260" y="336" width="300" height="58" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-central-marcacao" x="278" y="357" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">CENTRAL DE MARCAÇÃO</text>
+        <text id="atual-acao-central-marcacao" x="278" y="378" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Recebe e encaminha ao NIR</text>
+      </g>
+
+      <!-- Conector 1B -> 2 -->
+      <g id="atual-conector-central-nir">
+        <line id="atual-linha-central-nir" x1="410" y1="394" x2="410" y2="438" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="atual-seta-central-nir" points="406,431 414,431 410,439" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 2: NIR (Alinhada) -->
+      <g id="atual-etapa-nir">
+        <rect id="atual-caixa-nir" x="260" y="440" width="300" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-nir" x="278" y="461" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">NIR</text>
+        <text id="atual-acao-nir" x="278" y="483" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">NIR organiza a fila</text>
+      </g>
+
+      <!-- Conector 2 -> 3 -->
+      <g id="atual-conector-nir-rt">
+        <line id="atual-linha-nir-rt" x1="410" y1="500" x2="410" y2="554" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="atual-seta-nir-rt" points="406,547 414,547 410,555" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 3: RT (Alinhada) -->
+      <g id="atual-etapa-rt">
+        <rect id="atual-caixa-rt" x="260" y="556" width="300" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-rt" x="278" y="577" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">RT</text>
+        <text id="atual-acao-rt" x="278" y="599" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">RT avalia o pedido</text>
+      </g>
+
+      <!-- Conectores de decisão: RT -> Destinos (P1/P2 e P3/Sem critérios) -->
+      <g id="atual-conector-rt-hub">
+        <path id="atual-linha-rt-hub" d="M 410 616 L 410 652 L 250 652 L 250 718" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="atual-seta-rt-hub" points="246,711 254,711 250,719" fill="#4B5563"/>
+        <text id="atual-rotulo-p1" x="262" y="674" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#374151">P1: priorizado</text>
+        <text id="atual-rotulo-p2" x="262" y="690" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280">P2: vagas restantes</text>
+      </g>
+
+      <g id="atual-conector-rt-ab">
+        <path id="atual-linha-rt-ab" d="M 410 652 L 570 652 L 570 718" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="atual-seta-rt-ab" points="566,711 574,711 570,719" fill="#4B5563"/>
+        <text id="atual-rotulo-p3-sem-criterios" x="582" y="682" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#374151">P3 ou sem critérios</text>
+      </g>
+
+      <!-- Etapa 4A: Destino HUB (Alinhada) -->
+      <g id="atual-destino-hub">
+        <rect id="atual-caixa-hub" x="110" y="720" width="280" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-hub" x="128" y="741" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">HUB</text>
+        <text id="atual-acao-hub" x="128" y="763" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Agenda consulta no HUB</text>
+      </g>
+
+      <!-- Etapa 4B: Destino Atenção Básica (Alinhada) -->
+      <g id="atual-destino-ab">
+        <rect id="atual-caixa-ab" x="430" y="720" width="280" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-ab" x="448" y="741" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">ATENÇÃO BÁSICA</text>
+        <text id="atual-acao-ab" x="448" y="763" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Segue para a Atenção Básica</text>
+      </g>
+
+      <!-- Conectores Destinos -> Comunicação com paciente -->
+      <g id="atual-conector-destinos-comunicacao">
+        <path id="atual-linha-hub-comunicacao" d="M 250 780 L 250 812 L 410 812 L 410 842" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <path id="atual-linha-ab-comunicacao" d="M 570 780 L 570 812 L 410 812" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="atual-seta-comunicacao" points="406,835 414,835 410,843" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 5: Comunicação com o paciente (Alinhada) -->
+      <g id="atual-etapa-comunicacao">
+        <rect id="atual-caixa-comunicacao" x="260" y="844" width="300" height="58" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="atual-ator-comunicacao" x="278" y="865" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">ETAPA FINAL</text>
+        <text id="atual-acao-comunicacao" x="278" y="886" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Comunica o paciente</text>
+      </g>
+    </g>
+
+    <!-- ==================== COLUNA DIREITA: PROPOSTA DIGITAL ==================== -->
+    <g id="proposta-digital">
+      <g id="digital-cabecalho">
+        <text id="digital-titulo" x="826" y="176" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="16" font-weight="600" fill="#111827">Proposta digital — A validar com o HUB</text>
+        <text id="digital-referencia" x="826" y="198" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12" font-weight="400" fill="#6B7280">Discussão GT 08 · Perfis com acesso ao pedido: Solicitante, NIR e RT</text>
+      </g>
+
+      <!-- Etapa 1: Solicitante (Alinhada ao bloco de entrada do processo atual) -->
+      <g id="digital-etapa-solicitante">
+        <rect id="digital-caixa-solicitante" x="976" y="286" width="300" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="digital-perfil-solicitante" x="994" y="307" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#374151">PERFIL · SOLICITANTE</text>
+        <text id="digital-acao-solicitante" x="994" y="329" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Solicitante envia o pedido</text>
+      </g>
+
+      <!-- Conector 1 -> 2 -->
+      <g id="digital-conector-solicitante-nir">
+        <line id="digital-linha-solicitante-nir" x1="1126" y1="346" x2="1126" y2="438" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="digital-seta-solicitante-nir" points="1122,431 1130,431 1126,439" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 2: NIR (Alinhada) -->
+      <g id="digital-etapa-nir">
+        <rect id="digital-caixa-nir" x="976" y="440" width="300" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="digital-perfil-nir" x="994" y="461" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#374151">PERFIL · NIR</text>
+        <text id="digital-acao-nir" x="994" y="483" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">NIR organiza a fila</text>
+      </g>
+
+      <!-- Conector 2 -> 3 -->
+      <g id="digital-conector-nir-rt">
+        <line id="digital-linha-nir-rt" x1="1126" y1="500" x2="1126" y2="554" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="digital-seta-nir-rt" points="1122,547 1130,547 1126,555" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 3: RT (Alinhada) -->
+      <g id="digital-etapa-rt">
+        <rect id="digital-caixa-rt" x="976" y="556" width="300" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="digital-perfil-rt" x="994" y="577" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#374151">PERFIL · RT</text>
+        <text id="digital-acao-rt" x="994" y="599" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">RT avalia o pedido</text>
+      </g>
+
+      <!-- ==================== ÚNICO CAMINHO DE RETORNO (COR DE DESTAQUE) ==================== -->
+      <g id="digital-caminho-complementacao">
+        <!-- Saída do RT para complementação -->
+        <g id="digital-conector-rt-devolve">
+          <path id="digital-linha-rt-devolve" d="M 1276 594 L 1494 594 L 1494 532" fill="none" stroke="#B45309" stroke-width="1.5"/>
+          <polygon id="digital-seta-rt-devolve" points="1490,539 1498,539 1494,531" fill="#B45309"/>
+          <text id="digital-rotulo-faltam-info" x="1385" y="612" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="600" fill="#B45309">Faltam informações</text>
+          <text id="digital-rotulo-devolve-motivo" x="1385" y="627" text-anchor="middle" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#B45309">RT devolve com motivo</text>
+        </g>
+
+        <!-- Caixa de complementação -->
+        <g id="digital-etapa-complementacao">
+          <rect id="digital-caixa-complementacao" x="1380" y="458" width="228" height="72" rx="4" fill="#FFFBEB" stroke="#B45309" stroke-width="1.25"/>
+          <text id="digital-perfil-complementacao" x="1396" y="479" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#B45309">PERFIL · SOLICITANTE</text>
+          <text id="digital-acao-complementacao" x="1396" y="500" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="13.5" font-weight="600" fill="#92400E">Complementa e reenvia</text>
+          <text id="digital-detalhe-complementacao" x="1396" y="518" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="400" fill="#B45309">Mesmo pedido</text>
+        </g>
+
+        <!-- Retorno ao RT -->
+        <g id="digital-conector-reenvio-rt">
+          <path id="digital-linha-reenvio-rt" d="M 1380 494 L 1326 494 L 1326 574 L 1278 574" fill="none" stroke="#B45309" stroke-width="1.5"/>
+          <polygon id="digital-seta-reenvio-rt" points="1285,570 1285,578 1277,574" fill="#B45309"/>
+        </g>
+      </g>
+
+      <!-- Conectores de decisão: RT -> Destinos -->
+      <g id="digital-conector-rt-hub">
+        <path id="digital-linha-rt-hub" d="M 1126 616 L 1126 652 L 966 652 L 966 718" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="digital-seta-rt-hub" points="962,711 970,711 966,719" fill="#4B5563"/>
+        <text id="digital-rotulo-p1" x="978" y="674" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#374151">P1: priorizado</text>
+        <text id="digital-rotulo-p2" x="978" y="690" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280">P2: vagas restantes</text>
+      </g>
+
+      <g id="digital-conector-rt-ab">
+        <path id="digital-linha-rt-ab" d="M 1126 652 L 1286 652 L 1286 718" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="digital-seta-rt-ab" points="1282,711 1290,711 1286,719" fill="#4B5563"/>
+        <text id="digital-rotulo-p3-sem-criterios" x="1298" y="682" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#374151">P3 ou sem critérios</text>
+      </g>
+
+      <!-- Etapa 4A: Destino HUB (Alinhada) -->
+      <g id="digital-destino-hub">
+        <rect id="digital-caixa-hub" x="826" y="720" width="280" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="digital-perfil-destino-hub" x="844" y="741" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#374151">PERFIL · NIR</text>
+        <text id="digital-acao-destino-hub" x="844" y="763" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">NIR agenda consulta no HUB</text>
+      </g>
+
+      <!-- Etapa 4B: Destino Atenção Básica (Alinhada) -->
+      <g id="digital-destino-ab">
+        <rect id="digital-caixa-ab" x="1146" y="720" width="280" height="60" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="digital-perfil-destino-ab" x="1164" y="741" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#374151">PERFIL · SOLICITANTE</text>
+        <text id="digital-acao-destino-ab" x="1164" y="763" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Retorna à Atenção Básica</text>
+      </g>
+
+      <!-- Conectores Destinos -> Comunicação com paciente -->
+      <g id="digital-conector-destinos-comunicacao">
+        <path id="digital-linha-hub-comunicacao" d="M 966 780 L 966 812 L 1126 812 L 1126 842" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <path id="digital-linha-ab-comunicacao" d="M 1286 780 L 1286 812 L 1126 812" fill="none" stroke="#4B5563" stroke-width="1.25"/>
+        <polygon id="digital-seta-comunicacao" points="1122,835 1130,835 1126,843" fill="#4B5563"/>
+      </g>
+
+      <!-- Etapa 5: Comunicação com o paciente (Alinhada) -->
+      <g id="digital-etapa-comunicacao">
+        <rect id="digital-caixa-comunicacao" x="976" y="844" width="300" height="58" rx="4" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1"/>
+        <text id="digital-ator-comunicacao" x="994" y="865" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="0.9" fill="#6B7280">ETAPA FINAL</text>
+        <text id="digital-acao-comunicacao" x="994" y="886" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="14" font-weight="500" fill="#111827">Comunica o paciente</text>
+      </g>
+    </g>
+
+    <!-- ==================== NOTAS OPERACIONAIS (PARA NOTAS DO FIGMA) ==================== -->
+    <g id="notas-operacionais">
+      <line id="divisor-notas" x1="72" y1="944" x2="1608" y2="944" stroke="#E5E7EB" stroke-width="1"/>
+      <text id="notas-cabecalho" x="72" y="974" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11" font-weight="600" letter-spacing="1.2" fill="#6B7280">NOTAS OPERACIONAIS (DETALHES FORA DO DIAGRAMA)</text>
+
+      <!-- Coluna 1 de Notas -->
+      <g id="notas-processo-atual">
+        <text id="notas-atual-titulo" x="72" y="1002" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Processo atual (CAGIHs–HUB, slide 6)</text>
+        <text id="notas-atual-item-1" x="72" y="1024" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• Central de Marcação agrupa recepção do papel, protocolo e envio ao NIR.</text>
+        <text id="notas-atual-item-2" x="72" y="1044" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• NIR agrupa conferência administrativa, ordenação da fila e entrega ao RT.</text>
+        <text id="notas-atual-item-3" x="72" y="1064" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• Saídas agrupadas por destino: P1/P2 seguem ao HUB; P3/sem critérios à AB.</text>
+      </g>
+
+      <!-- Coluna 2 de Notas -->
+      <g id="notas-proposta-digital">
+        <text id="notas-digital-titulo" x="584" y="1002" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Proposta digital (GT 08 — A validar com o HUB)</text>
+        <text id="notas-digital-item-1" x="584" y="1024" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• Três perfis acessam o mesmo registro digital: Solicitante, NIR e RT.</text>
+        <text id="notas-digital-item-2" x="584" y="1044" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• "Sem critérios" permanece como desfecho da avaliação (retorno à AB).</text>
+        <text id="notas-digital-item-3" x="584" y="1064" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• "Faltam informações" aciona o único retorno; reenvio mantém o mesmo pedido.</text>
+      </g>
+
+      <!-- Coluna 3 de Notas -->
+      <g id="notas-em-aberto">
+        <text id="notas-aberto-titulo" x="1120" y="1002" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#111827">Pontos em aberto para validação</text>
+        <text id="notas-aberto-item-1" x="1120" y="1024" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• Critérios clínicos de classificação (P1, P2, P3 e sem critérios).</text>
+        <text id="notas-aberto-item-2" x="1120" y="1044" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• Regras de prazo para avaliação, complementação e expiração do pedido.</text>
+        <text id="notas-aberto-item-3" x="1120" y="1064" font-family="Inter, Helvetica Neue, Arial, sans-serif" font-size="11.5" fill="#4B5563">• Definição operacional de reentrada na fila e canal de comunicação ao paciente.</text>
+      </g>
+    </g>
+  </g>
+</svg>
