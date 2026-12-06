@@ -149,11 +149,18 @@ hide:
                         <span class="spec-dropdown-caret">▾</span>
                       </button>
                       <div class="spec-dropdown-menu">
-                        <a href="#" class="spec-dropdown-item">
+                        <a href="../assets/pdf/encaminhamentoProct.pdf" target="_blank" rel="noopener noreferrer" class="spec-dropdown-item">
                           <span>📄</span>
                           <div>
                             <strong>Formulário de Encaminhamento</strong>
                             <small>Abrir documento (PDF ↗)</small>
+                          </div>
+                        </a>
+                        <a href="../assets/prototipo_coloproctologia.html" target="_blank" rel="noopener noreferrer" class="spec-dropdown-item">
+                          <span>💻</span>
+                          <div>
+                            <strong>Protótipo Digital</strong>
+                            <small>Acessar aplicação interativa (↗)</small>
                           </div>
                         </a>
                       </div>
